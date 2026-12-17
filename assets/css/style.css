@@ -1,0 +1,564 @@
+/* =========================
+   Global Reset
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #d1e8f7;
+    color: #333;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   Headings / Section Titles
+========================= */
+h2 {
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("../img/banner.jpeg") no-repeat center/cover;
+    color: #fff;
+    font-size: 30px;
+    text-align: center;
+    padding: 60px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   Navigation Bar
+========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    transition: all 0.3s ease;
+}
+
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 16px;
+    font-weight: 500;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background: #f4f4f4;
+    color: #000;
+    border-radius: 4px;
+    transform: translateY(-1px);
+}
+
+/* Hamburger Icon */
+.menu-icon {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0,0,0,0.9);
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+}
+
+
+/* =========================
+   Hero Banner
+========================= */
+.hero {
+    background: url("../img/banner.jpeg") no-repeat center center/cover;
+    height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 60px; /* offset fixed navbar */
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero .overlay {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .logo {
+    width: 100px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+
+/* =========================
+   Main Content Area
+========================= */
+main {
+    padding: 30px 10px;
+    max-width: 1000px;
+    margin: auto;
+    background-color: rgba(255,255,255,0.45);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   Intro Section
+========================= */
+.intro {
+    background-color: #d1e8f7;
+    font-size: 20px;
+    text-align: center;
+    padding: 60px;
+    border-radius: 4px;
+}
+
+.intro h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+
+/* =========================
+   Listing Section
+========================= */
+.listing {
+    text-align: center;
+}
+
+.listing h3 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e44949;
+    color: #fff;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: #dc1c1c;
+}
+
+.btn-green {
+    background: #28a745;
+    color: #fff;
+    border: none;
+}
+
+.btn-green:hover {
+    background: #04a329;
+}
+
+
+/* =========================
+   Event Table
+========================= */
+#event_table {
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    text-align: left;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+#event_table td {
+    padding: 10px;
+    vertical-align: top;
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#event_table tr:last-child td {
+    border-bottom: none;
+}
+
+#event_table td:hover {
+    background-color: #e6f2ff;
+}
+
+#event_table img {
+    width: 100%;
+    height: 500px;         
+    object-fit: cover;    
+    border-radius: 8px;
+    display: block;
+}
+
+/* =========================
+   Event Grid & Cards
+========================= */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 16px;
+    max-width: 1000px; /* container limit */
+    margin: auto;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   
+    text-align: center;    
+    background: #fff;                  
+    border-radius: 12px;                
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+    padding: 15px;                      
+    transition: transform 0.2s, box-shadow 0.2s; 
+    width: 100%;
+    max-width: 300px;
+    margin-bottom:20px;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);        
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+    background-color: #f0f4ff;         
+}
+
+.event-card img {
+    width: 100%;          
+    max-width: 300px;    
+    height: 400px;        
+    object-fit: cover;    
+    border-radius: 12px 12px 0 0; 
+    margin-bottom: 10px;
+}
+
+.event-card b {
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+.event-card span {
+    display: block;
+    margin: 3px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.event-card .btn {
+    margin-top: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Responsive stacking on small screens */
+@media (max-width: 768px) {
+    #event_table,
+    #event_table tr,
+    #event_table td {
+        display: block;
+        width: 100%;
+    }
+
+    #event_table tr {
+        margin-bottom: 15px;
+    }
+
+    #event_table td img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* =========================
+   Login & Register Form
+========================= */
+
+/* Global font normalization */
+body,
+button,
+input,
+select,
+textarea,
+label,
+legend {
+    font-family: Arial, sans-serif;
+}
+
+/* Main container style */
+main {
+    background-color: rgba(255,255,255,0.45);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 30px 20px;
+    max-width: 700px;
+    margin: 20px auto 50px auto;
+}
+
+/* Hero Banner */
+.hero {
+    background: url("../img/banner.jpeg") no-repeat center center/cover;
+    height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 60px; /* offset navbar */
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+.hero .logo,
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+/* Section Titles */
+h3 {
+    font-size: 2rem;
+    text-align: center;
+    color: #1a4f72;
+    margin-bottom: 25px;
+}
+
+/* Form container */
+.section-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* uniform spacing between fields */
+}
+
+.section-content fieldset {
+    border: 1px solid #9bbaca;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.section-content legend {
+    font-weight: bold;
+    padding: 0 6px;
+    color: #020a0f;
+}
+
+.section-content label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #1a4f72;
+}
+
+.section-content input[type="text"],
+.section-content input[type="email"],
+.section-content input[type="tel"],
+.section-content input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #9bbaca;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.section-content input[type="checkbox"],
+.section-content input[type="radio"] {
+    margin-right: 6px;
+}
+
+.section-content button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.section-content button:hover {
+    background: #1d4ed8;
+}
+
+.section-content p {
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    main {
+        padding: 20px 15px;
+    }
+
+    .section-content button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Sidebar user identity */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    margin: 20px 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-avatar i {
+    font-size: 2.4rem;
+    color: #ffffff;
+}
+
+.sidebar-user-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.sidebar-role {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+}
+
