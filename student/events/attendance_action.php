@@ -30,23 +30,42 @@ if ($result->num_rows === 0) {
 }
 $stmt->close();
 
-/* ===== RESET ATTENDANCE ===== */
-$stmt = $conn->prepare("
-    UPDATE event_registrations
-    SET attendance = 0,
-        attendance_recorded_at = NULL
-    WHERE event_id = ?
-");
-$stmt->bind_param("i", $event_id);
-$stmt->execute();
-$stmt->close();
+/* ===== RESET UNTICKED ATTENDANCE ===== */
+if (!empty($attendanceData)) {
+    $placeholders = implode(',', array_fill(0, count($attendanceData), '?'));
+    $types = str_repeat('i', count($attendanceData) + 1);
 
-/* ===== UPDATE ATTENDANCE ===== */
+    $sql = "
+        UPDATE event_registrations
+        SET attendance = 0,
+            attendance_recorded_at = NULL
+        WHERE event_id = ?
+        AND user_id NOT IN ($placeholders)
+    ";
+
+    $stmt = $conn->prepare($sql);
+    $params = array_merge([$event_id], array_map('intval', array_keys($attendanceData)));
+    $stmt->bind_param($types, ...$params);
+    $stmt->execute();
+    $stmt->close();
+} else {
+    $stmt = $conn->prepare("
+        UPDATE event_registrations
+        SET attendance = 0,
+            attendance_recorded_at = NULL
+        WHERE event_id = ?
+    ");
+    $stmt->bind_param("i", $event_id);
+    $stmt->execute();
+    $stmt->close();
+}
+
+/* ===== UPDATE TICKED ATTENDANCE ===== */
 if (!empty($attendanceData)) {
     $stmt = $conn->prepare("
         UPDATE event_registrations
         SET attendance = 1,
-            attendance_recorded_at = NOW()
+            attendance_recorded_at = COALESCE(attendance_recorded_at, NOW())
         WHERE event_id = ? AND user_id = ?
     ");
 
