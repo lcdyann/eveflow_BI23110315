@@ -33,7 +33,8 @@ $eventStmt->close();
 /* ===== FETCH APPROVED PARTICIPANTS ===== */
 $sql = "
     SELECT er.user_id, u.name AS user_name, u.email, u.phone, u.organization,
-           COALESCE(er.attendance, 0) AS attendance
+           COALESCE(er.attendance, 0) AS attendance,
+            er.attendance_recorded_at
     FROM event_registrations er
     INNER JOIN users u ON er.user_id = u.user_id
     WHERE er.event_id = ? AND er.status = 'approved'
@@ -79,6 +80,7 @@ $conn->close();
     <th>Phone</th>
     <th>Organization</th>
     <th>Present</th>
+    <th>Attendance Recorded At</th>
 </tr>
 </thead>
 <tbody>
@@ -94,6 +96,11 @@ $conn->close();
         <input type="checkbox" name="attendance[<?= $row['user_id'] ?>]" value="1"
         <?= $attendance ? 'checked' : '' ?>>
     </td>
+    <td>
+    <?= !empty($row['attendance_recorded_at'])
+        ? htmlspecialchars($row['attendance_recorded_at'])
+        : 'Not recorded' ?>
+</td>
 </tr>
 <?php endwhile; ?>
 </tbody>

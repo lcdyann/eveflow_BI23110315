@@ -121,8 +121,10 @@ CREATE TABLE `event_registrations` (
   `event_id` int(11) NOT NULL,
   `registered_at` datetime NOT NULL DEFAULT current_timestamp(),
   `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
-  `attendance` tinyint(1) DEFAULT 0
+  `attendance` tinyint(1) DEFAULT 0,
+  `attendance_recorded_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 --
 -- Dumping data for table `event_registrations`

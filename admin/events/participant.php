@@ -17,6 +17,8 @@ $sql = "
         u.phone,
         u.organization,
         er.registered_at,
+        er.attendance,
+        er.attendance_recorded_at,
         e.event_name
     FROM event_registrations er
     INNER JOIN users u ON er.user_id = u.user_id
@@ -55,6 +57,8 @@ $conn->close();
             <th>Phone</th>
             <th>Organization</th>
             <th>Registered At</th>
+            <th>Attendance</th>
+            <th>Attendance Recorded At</th>
         </tr>
     </thead>
     <tbody>
@@ -64,7 +68,15 @@ $conn->close();
             <td><?= htmlspecialchars($row['email']) ?></td>
             <td><?= htmlspecialchars($row['phone']) ?></td>
             <td><?= htmlspecialchars($row['organization']) ?></td>
-            <td><?= $row['registered_at'] ?></td>
+            <td><?= htmlspecialchars($row['registered_at']) ?></td>
+            <td>
+                <?= !empty($row['attendance']) ? 'Present' : 'Absent' ?>
+            </td>
+            <td>
+                <?= !empty($row['attendance_recorded_at'])
+                    ? htmlspecialchars($row['attendance_recorded_at'])
+                    : 'Not recorded' ?>
+            </td>
         </tr>
     <?php endwhile; ?>
     </tbody>

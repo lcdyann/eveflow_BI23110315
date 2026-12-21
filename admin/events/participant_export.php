@@ -17,6 +17,8 @@ $sql = "
         u.phone,
         u.organization,
         er.registered_at,
+        er.attendance,
+        er.attendance_recorded_at,
         e.event_name
     FROM event_registrations er
     INNER JOIN users u ON er.user_id = u.user_id
@@ -37,17 +39,28 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename=participants_event_' . $event_id . '.csv');
 
 $output = fopen('php://output', 'w');
-fputcsv($output, ['Event Name', 'Participant', 'Email', 'Phone', 'Organization', 'Registered At']);
+fputcsv($output, [
+    'Event Name',
+    'Participant',
+    'Email',
+    'Phone',
+    'Organization',
+    'Registered At',
+    'Attendance',
+    'Attendance Recorded At'
+]);
 
 while ($row = $result->fetch_assoc()) {
-    fputcsv($output, [
-        $row['event_name'],
-        $row['participant_name'],
-        $row['email'],
-        $row['phone'],
-        $row['organization'],
-        $row['registered_at']
-    ]);
+  fputcsv($output, [
+    $row['event_name'],
+    $row['participant_name'],
+    $row['email'],
+    $row['phone'],
+    $row['organization'],
+    $row['registered_at'],
+    !empty($row['attendance']) ? 'Present' : 'Absent',
+    $row['attendance_recorded_at'] ?? 'Not recorded'
+]);
 }
 
 fclose($output);
