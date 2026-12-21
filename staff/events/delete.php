@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php'; //global config
-require_once __DIR__ . '/../includes/notification_helper.php';
+// Guna helper notifikasi yang dikongsi (satu salinan untuk semua peranan)
+require_once __DIR__ . '/../../include/notification_helper.php';
 
 /* ---------- ACCESS CONTROL ---------- */
 if (
